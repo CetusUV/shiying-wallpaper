@@ -49,7 +49,7 @@ npm run dist
 ## 下载安装
 
 到 [Releases](https://github.com/CetusUV/shiying-wallpaper/releases) 下载最新的
-`拾影壁纸 Setup <版本>.exe`（约 79 MB，Windows 10/11 x64）。
+`ShiYing-Wallpaper-Setup-<版本>.exe`（约 79 MB，Windows 10/11 x64）。
 
 安装包未做代码签名，首次运行时 Windows 可能提示「Windows 已保护你的电脑」，
 点「更多信息 → 仍要运行」即可。
