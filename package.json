@@ -1,0 +1,68 @@
+{
+  "name": "shiying-wallpaper",
+  "productName": "拾影壁纸",
+  "version": "1.0.24",
+  "description": "开源桌面壁纸应用 · 多图源 · 每日一言 · 自动更换桌面与锁屏",
+  "main": "electron/main.js",
+  "author": "ShiYing Contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/CetusUV/shiying-wallpaper",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CetusUV/shiying-wallpaper.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CetusUV/shiying-wallpaper/issues"
+  },
+  "keywords": [
+    "wallpaper",
+    "electron",
+    "desktop",
+    "壁纸",
+    "开源"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "icon": "node scripts/make-icon.js",
+    "build": "electron-builder --win",
+    "dist": "electron-builder --win nsis",
+    "release": "node scripts/build-release.js",
+    "archive": "node scripts/archive-installers.js"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.shiying.wallpaper",
+    "productName": "拾影壁纸",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "拾影壁纸"
+    }
+  }
+}

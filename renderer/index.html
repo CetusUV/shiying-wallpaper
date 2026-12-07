@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' media: img: https: http: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src https:;"
+    />
+    <title>拾影壁纸</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- 背景：当前壁纸重度模糊 + 暗色遮罩 -->
+    <div class="backdrop">
+      <img id="bgBlur" class="backdrop__img" alt="" />
+      <div class="backdrop__veil"></div>
+    </div>
+
+    <!-- 无边框窗口自定义标题栏 -->
+    <div class="titlebar">
+      <div class="titlebar__brand">
+        <span class="dot"></span>
+        <span>拾影壁纸</span>
+      </div>
+      <div class="win-controls">
+        <button class="win-btn" data-win="min" title="最小化">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+        </button>
+        <button class="win-btn" data-win="max" title="最大化">
+          <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5" /></svg>
+        </button>
+        <button class="win-btn win-btn--close" data-win="close" title="关闭">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="shell">
+      <!-- 左侧设置面板 -->
+      <aside class="panel">
+        <div class="panel__head">
+          <div class="panel__titlerow">
+            <h1>设置</h1>
+            <div class="seg">
+              <button class="seg__btn" data-seg="browse" title="浏览图库 (Ctrl+G)">
+                <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>
+              </button>
+              <button class="seg__btn" data-seg="desktop" title="设为桌面背景 (Ctrl+B)">
+                <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2" /><path d="M9 20.5h6M12 17v3.5" /></svg>
+              </button>
+              <button class="seg__btn" data-seg="lock" title="设为锁屏界面 (Ctrl+L)">
+                <svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5" /><path d="M8 10V7.5a4 4 0 0 1 8 0V10" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="quote" id="quoteWrap">
+            <span class="quote__label">拾影一言</span>
+            <div class="quote__body" id="quoteBody">
+              <span class="quote__text" id="quoteText">正在拾取今日的一言…</span>
+              <span class="quote__from" id="quoteFrom"></span>
+            </div>
+            <button class="quote__toggle" id="quoteToggle" title="展开完整一言">
+              <svg viewBox="0 0 24 24"><path d="M6.5 9.5L12 15l5.5-5.5" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel__rows" id="rows"></div>
+
+        <div class="panel__foot">
+          <span id="footInfo">拾影壁纸 · 开源</span>
+          <button class="link" id="btnConfigFile">配置文件</button>
+        </div>
+      </aside>
+
+      <!-- 右侧壁纸预览 -->
+      <main class="stage">
+        <div class="stage__frame" id="stageFrame">
+          <div class="stage__skeleton" id="heroSkeleton"></div>
+          <img id="hero" class="stage__img" alt="" />
+          <div class="stage__shade"></div>
+
+          <div class="stage__badge" id="heroBadge">桌面</div>
+
+          <div class="pill" id="pill">
+            <div class="pill__title" id="pillTitle">正在载入…</div>
+            <div class="pill__meta" id="pillMeta"></div>
+          </div>
+
+          <div class="dock" id="dock">
+            <button class="dock__btn" data-dock="prev" title="上一张 (←)">
+              <svg viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5" /></svg>
+            </button>
+            <button class="dock__btn" data-dock="fav" title="收藏 (Ctrl+S)">
+              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 7.6 4 4 0 0 1 19 10.7C19 15.6 12 20 12 20z" /></svg>
+            </button>
+            <span class="dock__sep"></span>
+            <button class="dock__btn" data-dock="desktop" title="设为桌面背景 (Ctrl+B)">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2" /><path d="M9 20.5h6M12 17v3.5" /></svg>
+            </button>
+            <button class="dock__btn" data-dock="lock" title="设为锁屏界面 (Ctrl+L)">
+              <svg viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5" /><path d="M8 10V7.5a4 4 0 0 1 8 0V10" /></svg>
+            </button>
+            <button class="dock__btn" data-dock="next" title="下一张 (→)">
+              <svg viewBox="0 0 24 24"><path d="M9.5 6.5L15 12l-5.5 5.5" /></svg>
+            </button>
+          </div>
+
+          <div class="stage__hint">右键查看更多操作</div>
+        </div>
+      </main>
+    </div>
+
+    <!-- 图库浮层 -->
+    <div class="sheet" id="sheet">
+      <div class="sheet__inner">
+        <header class="sheet__head">
+          <div>
+            <h2 id="sheetTitle">浏览图库</h2>
+            <p class="sheet__sub" id="sheetSub"></p>
+          </div>
+          <div class="sheet__chips" id="sheetChips"></div>
+          <button class="icon-btn" id="sheetClose" title="关闭 (Esc)">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+        <div class="sheet__body" id="sheetBody"></div>
+        <div class="sheet__more" id="sheetMore">
+          <button class="btn-ghost" id="btnShuffle" title="随机换一批图片">
+            <svg viewBox="0 0 24 24"><path d="M16 3.5h4.5V8M20.5 3.5L13 11M8 20.5H3.5V16M3.5 20.5L11 13M15.5 12.5l5 5V20M20.5 20l-7.5-7.5M3.5 8V3.5H8M3.5 3.5L11 11"/></svg>
+            换一批
+          </button>
+          <button class="btn-ghost" id="btnMore">加载更多</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右键菜单 -->
+    <div class="ctx" id="ctxMenu"></div>
+
+    <!-- 通用下拉 -->
+    <div class="menu" id="dropdown"></div>
+
+    <!-- 提示 -->
+    <div class="toasts" id="toasts"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
